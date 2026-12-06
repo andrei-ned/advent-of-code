@@ -1,6 +1,5 @@
 use std::fs;
 use std::io::Error;
-use std::collections::hash_map::{HashMap, Entry};
 use std::cmp;
 
 fn read_grid() -> Vec<Vec<char>> {
@@ -12,13 +11,10 @@ fn read_grid() -> Vec<Vec<char>> {
         .map(|line| line.chars().collect())
         .collect();
 
-    // Access a character
-    println!("{}", grid[0][0]); // #
-
     // Print the grid
-    for row in &grid {
-        println!("{:?}", row);
-    }
+    // for row in &grid {
+    //     println!("{:?}", row);
+    // }
 
     grid
 }
@@ -26,6 +22,7 @@ fn read_grid() -> Vec<Vec<char>> {
 fn main() -> Result<(), Error> {
     let grid = read_grid();
     let mut square_count = 0;
+    let mut square_count2 = 0;
     for y in 0..grid.len() {
         for x in 0..grid[y].len() {
             if grid[y][x] == '.' {
@@ -41,10 +38,26 @@ fn main() -> Result<(), Error> {
                     square_count += 1;
                 }
             }
+
+            // part 2
+            // 'rotate' the square by j
+            for i in 1..max_size {
+                for j in 0..grid.len() {
+                    if y+i+j >= grid.len() || x < j {
+                        continue; // added bounds check because seemed easier than computing max j
+                    }
+                    if grid[y+i][x-j] == '#'
+                    && grid[y+j][x+i] == '#'
+                    && grid[y+i+j][x+i-j] == '#' {
+                        square_count2 += 1;
+                    }
+                }
+            }
         }
     }
 
     println!("part 1: {square_count:?}");
+    println!("part 2: {square_count2:?}");
 
     Ok(())
 }
